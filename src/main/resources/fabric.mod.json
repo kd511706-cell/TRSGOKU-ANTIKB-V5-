@@ -1,10 +1,10 @@
 
 {
   "schemaVersion": 1,
-  "id": "antikb",
+  "id": "rhs_antikb",
   "version": "${version}",
   "name": "Anti KB",
-  "description": "Client-side knockback settings mod.",
+  "description": "Client-side Anti KB mod.",
   "authors": [],
   "environment": "client",
   "entrypoints": {
