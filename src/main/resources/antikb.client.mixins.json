@@ -2,7 +2,6 @@
   "required": true,
   "package": "com.rhs.antikb.mixin",
   "compatibilityLevel": "JAVA_21",
-  "refmap": "rhs_antikb-refmap.json",
   "client": [
     "ClientPlayNetworkHandlerMixin"
   ],
