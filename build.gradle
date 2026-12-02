@@ -1,4 +1,3 @@
-
 plugins {
     id 'fabric-loom' version '1.7.4'
     id 'maven-publish'
@@ -13,11 +12,14 @@ base {
 
 repositories {
     mavenCentral()
+    maven { url 'https://maven.llamalad7.dev/' } // Required for MixinExtras
 }
 
 loom {
     splitEnvironmentSourceSets()
 
+    // useLegacyMixinAp is no longer needed for WrapOperation, 
+    // but leaving it true won't hurt. You can keep it or remove it.
     mixin {
         useLegacyMixinAp = true
     }
@@ -35,6 +37,9 @@ dependencies {
     mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
     modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+    
+    // Added MixinExtras for the @WrapOperation annotation
+    include(implementation(annotationProcessor("io.github.llamalad7:mixinextras-fabric:0.4.1")))
 }
 
 processResources {
