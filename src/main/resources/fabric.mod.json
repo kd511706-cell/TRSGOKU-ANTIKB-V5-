@@ -1,13 +1,31 @@
+
 {
   "schemaVersion": 1,
-  "id": "netlib_util",
+  "id": "antikb",
   "version": "${version}",
-  "name": "Network Lib Util",
-  "description": "",
+  "name": "Anti KB",
+  "description": "Client-side knockback settings mod.",
   "authors": [],
   "environment": "client",
-  "entrypoints": { "client": ["com.rhs.antikb.AntiKbClient"] },
-  "mixins": [{ "config": "antikb.client.mixins.json", "environment": "client" }],
-  "depends": { "fabricloader": ">=0.16.0", "minecraft": "1.21.1", "fabric-api": "*" },
-  "custom": { "modmenu": { "hidden": true } }
+  "entrypoints": {
+    "client": [
+      "com.rhs.antikb.AntiKbClient"
+    ]
+  },
+  "mixins": [
+    {
+      "config": "antikb.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "1.21.1",
+    "fabric-api": "*"
+  },
+  "custom": {
+    "modmenu": {
+      "hidden": true
+    }
+  }
 }
