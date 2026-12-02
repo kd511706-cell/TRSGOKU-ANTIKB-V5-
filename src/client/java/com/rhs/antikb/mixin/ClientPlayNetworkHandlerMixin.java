@@ -4,6 +4,7 @@ import com.rhs.antikb.AntiKbConfig;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.ClientPlayNetworkHandler;
 import net.minecraft.network.packet.s2c.play.EntityVelocityUpdateS2CPacket;
+import net.minecraft.util.math.Vec3d;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
@@ -13,14 +14,23 @@ public class ClientPlayNetworkHandlerMixin {
     @ModifyVariable(method = "onEntityVelocityUpdate", at = @At("HEAD"), argsOnly = true)
     private EntityVelocityUpdateS2CPacket antiKb$scale(EntityVelocityUpdateS2CPacket packet) {
         var mc = MinecraftClient.getInstance();
-        if (mc.player == null || packet.getEntityId() != mc.player.getId()) return packet;
+
+        if (mc.player == null || packet.getEntityId() != mc.player.getId()) {
+            return packet;
+        }
+
         double s = AntiKbConfig.effectiveScale();
-        if (s >= 0.999) return packet;
-        return new EntityVelocityUpdateS2CPacket(
-            packet.getEntityId(),
-            (int) (packet.getVelocityX() * s),
+
+        if (s >= 0.999) {
+            return packet;
+        }
+
+        Vec3d velocity = new Vec3d(
+            packet.getVelocityX() * s,
             packet.getVelocityY(),
-            (int) (packet.getVelocityZ() * s)
+            packet.getVelocityZ() * s
         );
+
+        return new EntityVelocityUpdateS2CPacket(packet.getEntityId(), velocity);
     }
 }
