@@ -11,6 +11,7 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
 @Mixin(ClientPlayNetworkHandler.class)
 public class ClientPlayNetworkHandlerMixin {
+
     @ModifyVariable(method = "onEntityVelocityUpdate", at = @At("HEAD"), argsOnly = true)
     private EntityVelocityUpdateS2CPacket antiKb$scale(EntityVelocityUpdateS2CPacket packet) {
         var mc = MinecraftClient.getInstance();
@@ -25,12 +26,13 @@ public class ClientPlayNetworkHandlerMixin {
             return packet;
         }
 
-        Vec3d velocity = new Vec3d(
-            packet.getVelocityX() * s,
-            packet.getVelocityY(),
-            packet.getVelocityZ() * s
+        return new EntityVelocityUpdateS2CPacket(
+            packet.getEntityId(),
+            new Vec3d(
+                packet.getVelocityX() * s,
+                packet.getVelocityY(),
+                packet.getVelocityZ() * s
+            )
         );
-
-        return new EntityVelocityUpdateS2CPacket(packet.getEntityId(), velocity);
     }
 }
