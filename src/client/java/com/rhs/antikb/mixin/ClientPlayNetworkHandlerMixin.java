@@ -1,6 +1,6 @@
-package com.void.antikb.mixin;
+package com.rhs.antikb.mixin;
 
-import com.void.antikb.AntiKbConfig;
+import com.rhs.antikb.AntiKbConfig;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.ClientPlayNetworkHandler;
 import net.minecraft.network.packet.s2c.play.EntityVelocityUpdateS2CPacket;
