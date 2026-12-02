@@ -1,33 +1,35 @@
 package com.rhs.antikb.mixin;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.rhs.antikb.AntiKbConfig;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.ClientPlayNetworkHandler;
 import net.minecraft.network.packet.s2c.play.EntityVelocityUpdateS2CPacket;
 import net.minecraft.util.math.Vec3d;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
 @Mixin(ClientPlayNetworkHandler.class)
 public class ClientPlayNetworkHandlerMixin {
 
-    // Using the Yarn name again, but with ordinal = 0 to guarantee the variable is found
-    @ModifyVariable(method = "onEntityVelocityUpdate", at = @At("HEAD"), argsOnly = true, ordinal = 0)
-    private EntityVelocityUpdateS2CPacket antiKb$scale(EntityVelocityUpdateS2CPacket packet) {
+    // WrapOperation targets the method dynamically, no refmap or hardcoded names needed
+    @WrapOperation(method = "onEntityVelocityUpdate", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/network/ClientPlayNetworkHandler;onEntityVelocityUpdate(Lnet/minecraft/network/packet/s2c/play/EntityVelocityUpdateS2CPacket;)V"))
+    private void antiKb$scale(ClientPlayNetworkHandler instance, EntityVelocityUpdateS2CPacket packet, Operation<Void> original) {
         var mc = MinecraftClient.getInstance();
 
         if (mc.player == null || packet.getEntityId() != mc.player.getId()) {
-            return packet;
+            original.call(instance, packet);
+            return;
         }
 
         double s = AntiKbConfig.effectiveScale();
 
         if (s >= 0.999) {
-            return packet;
+            original.call(instance, packet);
+            return;
         }
 
-        return new EntityVelocityUpdateS2CPacket(
+        EntityVelocityUpdateS2CPacket newPacket = new EntityVelocityUpdateS2CPacket(
             packet.getEntityId(),
             new Vec3d(
                 packet.getVelocityX() * s,
@@ -35,5 +37,7 @@ public class ClientPlayNetworkHandlerMixin {
                 packet.getVelocityZ() * s
             )
         );
+
+        original.call(instance, newPacket);
     }
 }
