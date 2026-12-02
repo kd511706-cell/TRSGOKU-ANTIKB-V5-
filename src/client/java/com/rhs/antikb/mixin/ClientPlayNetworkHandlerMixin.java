@@ -8,11 +8,11 @@ import net.minecraft.client.network.ClientPlayNetworkHandler;
 import net.minecraft.network.packet.s2c.play.EntityVelocityUpdateS2CPacket;
 import net.minecraft.util.math.Vec3d;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(ClientPlayNetworkHandler.class)
 public class ClientPlayNetworkHandlerMixin {
 
-    // WrapOperation targets the method dynamically, no refmap or hardcoded names needed
     @WrapOperation(method = "onEntityVelocityUpdate", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/network/ClientPlayNetworkHandler;onEntityVelocityUpdate(Lnet/minecraft/network/packet/s2c/play/EntityVelocityUpdateS2CPacket;)V"))
     private void antiKb$scale(ClientPlayNetworkHandler instance, EntityVelocityUpdateS2CPacket packet, Operation<Void> original) {
         var mc = MinecraftClient.getInstance();
