@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 @Mixin(ClientPlayNetworkHandler.class)
 public class ClientPlayNetworkHandlerMixin {
 
-    @ModifyVariable(method = "onEntityVelocityUpdate", at = @At("HEAD"), argsOnly = true)
+    @ModifyVariable(method = "method_11127", at = @At("HEAD"), argsOnly = true)
     private EntityVelocityUpdateS2CPacket antiKb$scale(EntityVelocityUpdateS2CPacket packet) {
         var mc = MinecraftClient.getInstance();
 
