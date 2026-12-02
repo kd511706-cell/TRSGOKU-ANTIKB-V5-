@@ -12,8 +12,8 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 @Mixin(ClientPlayNetworkHandler.class)
 public class ClientPlayNetworkHandlerMixin {
 
-    // Added ordinal = 0 to fix the "Found 0 candidate variables" crash
-    @ModifyVariable(method = "method_11127", at = @At("HEAD"), argsOnly = true, ordinal = 0)
+    // Using the Yarn name again, but with ordinal = 0 to guarantee the variable is found
+    @ModifyVariable(method = "onEntityVelocityUpdate", at = @At("HEAD"), argsOnly = true, ordinal = 0)
     private EntityVelocityUpdateS2CPacket antiKb$scale(EntityVelocityUpdateS2CPacket packet) {
         var mc = MinecraftClient.getInstance();
 
