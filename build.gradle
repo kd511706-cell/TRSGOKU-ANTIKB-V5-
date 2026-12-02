@@ -18,8 +18,12 @@ repositories {
 loom {
     splitEnvironmentSourceSets()
 
+    mixin {
+        useLegacyMixinAp = true
+    }
+
     mods {
-        "antikb" {
+        "rhs_antikb" {
             sourceSet sourceSets.main
             sourceSet sourceSets.client
         }
