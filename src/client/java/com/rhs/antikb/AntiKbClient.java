@@ -1,4 +1,4 @@
-package com.void.antikb;
+package com.rhs.antikb;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
