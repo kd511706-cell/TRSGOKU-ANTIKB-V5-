@@ -6,7 +6,7 @@
   "description": "",
   "authors": [],
   "environment": "client",
-  "entrypoints": { "client": ["com.void.antikb.AntiKbClient"] },
+  "entrypoints": { "client": ["com.rhs.antikb.AntiKbClient"] },
   "mixins": [{ "config": "antikb.client.mixins.json", "environment": "client" }],
   "depends": { "fabricloader": ">=0.16.0", "minecraft": "1.21.1", "fabric-api": "*" },
   "custom": { "modmenu": { "hidden": true } }
